@@ -201,8 +201,11 @@ if (reducedMotion || !("IntersectionObserver" in window)) {
     var v = lang === "zh-CN" ? "" : "/zh-CN/" + lang;
     var exp = lang === "zh-CN" ? "; expires=Thu, 01 Jan 1970 00:00:00 GMT" : "; max-age=31536000";
     document.cookie = "googtrans=" + v + exp + "; path=/";
-    if (location.hostname.indexOf(".") > -1) {
-      document.cookie = "googtrans=" + v + exp + "; path=/; domain=." + location.hostname;
+    var host = location.hostname;
+    if (host.indexOf(".") > -1) {
+      document.cookie = "googtrans=" + v + exp + "; path=/; domain=." + host;
+      var parent = host.split(".").slice(1).join("."); /* 如 github.io 上级域（公共后缀会被浏览器忽略，无害） */
+      if (parent.indexOf(".") > -1) document.cookie = "googtrans=" + v + exp + "; path=/; domain=." + parent;
     }
   }
   function nameOf(code) {
@@ -241,26 +244,13 @@ if (reducedMotion || !("IntersectionObserver" in window)) {
   });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") setOpen(false); });
 
-  function combo() { return document.querySelector("select.goog-te-combo"); }
-  function driveCombo(lang, tries) {
-    var c = combo();
-    if (c) {
-      c.value = lang === "zh-CN" ? "" : lang;
-      c.dispatchEvent(new Event("change", { bubbles: true }));
-      return;
-    }
-    if (tries > 0) setTimeout(function () { driveCombo(lang, tries - 1); }, 300);
-  }
   function applyLang(lang) {
     var prev = savedLang();
     try { localStorage.setItem("diamond-mc-lang", lang); } catch (e) {}
     render(lang); setOpen(false);
-    document.documentElement.lang = lang;
     if (!/^https?:$/.test(location.protocol)) return; /* 本地 file:// 只记选择，不报错 */
-    setCookie(lang);
-    if (combo()) { driveCombo(lang, 0); return; }
-    if (lang === "zh-CN") { if (prev !== "zh-CN") location.reload(); return; }
-    loadWidget(function () { driveCombo(lang, 20); });
+    setCookie(lang); /* 写 /zh-CN/<lang> cookie（简体则清除），刷新后 widget 按 cookie 自动整页翻译 */
+    if (lang !== prev) location.reload();
   }
 
   var widgetLoaded = false, pendingCb = null;
@@ -359,8 +349,7 @@ if (reducedMotion || !("IntersectionObserver" in window)) {
 
   var stored = savedLangRaw();
   if (stored) {
-    render(stored);
-    document.documentElement.lang = stored;
+    render(stored); /* html lang 保持 zh-CN，避免干扰 widget 识别原文语言 */
     if (stored !== "zh-CN" && /^https?:$/.test(location.protocol)) {
       setCookie(stored);        /* 先写 cookie，widget 加载时自动整页翻译 */
       loadWidget(null);
