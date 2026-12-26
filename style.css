@@ -238,8 +238,11 @@ main{max-width:1060px;margin:0 auto;padding:0 clamp(16px,4vw,40px) 40px}
 .lang-item.is-active .lang-check{opacity:1;transform:none}
 @media (max-width:640px){.lang-current{display:none}.lang-btn{padding:0 11px}}
 /* 隐藏 Google Translate 自带横幅/工具栏 */
-#google_translate_element{position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden}
-.goog-te-banner-frame,.goog-te-gadget-icon{display:none!important}
 body{top:0!important}
-.goog-text-highlight{background:none!important;box-shadow:none!important}
 .lang-hint{padding:8px 12px 10px;margin-bottom:6px;font-size:12px;color:var(--muted,#888);border-bottom:1px solid var(--border)}
+
+/* 阿拉伯语 RTL：整体镜像，IP/代码保持 LTR */
+html[dir="rtl"] body { direction: rtl; }
+html[dir="rtl"] .lang-menu { right: auto; left: 0; }
+html[dir="rtl"] code, html[dir="rtl"] .ip-addr { direction: ltr; unicode-bidi: embed; }
+html[dir="rtl"] .dock, html[dir="rtl"] .tabs { direction: rtl; }
