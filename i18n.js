@@ -18,6 +18,10 @@
   /* TEST_SERVER_NOTICE_20261227 */
   Object.assign(DICT.en, {"正式服暂时休息维护中": "The main server is taking a short maintenance break", "📢 正式服暂时休息维护中": "📢 The main server is taking a short maintenance break", "想玩的先去测试服看看，那边照常开着。": "Want to play? Head over to the test server for now — it's open as usual.", "去测试服官网看看 →": "Visit the test server site →", "测试服地址": "Test server address"});
   Object.assign(DICT["zh-TW"], {"正式服暂时休息维护中": "正式服暫時休息維護中", "📢 正式服暂时休息维护中": "📢 正式服暫時休息維護中", "想玩的先去测试服看看，那边照常开着。": "想玩的先去測試服看看，那邊照常開著。", "去测试服官网看看 →": "去測試服官網看看 →", "测试服地址": "測試服地址"});
+
+  /* TEST_SERVER_NOTICE_TITLE_20261227 */
+  Object.assign(DICT.en, {"正式服关了还想玩？去测试服看看": "Main server is closed — still want to play? Check out the test server", "正式服关了还想玩？去测试服看看 <a class=\"test-notice-arrow\" href=\"https://diamondtimell.github.io/diamond-test/\" target=\"_blank\" rel=\"noopener\" aria-label=\"去测试服官网\">→</a>": "Main server is closed — still want to play? Check out the test server <a class=\"test-notice-arrow\" href=\"https://diamondtimell.github.io/diamond-test/\" target=\"_blank\" rel=\"noopener\" aria-label=\"Visit the test server site\">→</a>"});
+  Object.assign(DICT["zh-TW"], {"正式服关了还想玩？去测试服看看": "正式服關了還想玩？去測試服看看", "正式服关了还想玩？去测试服看看 <a class=\"test-notice-arrow\" href=\"https://diamondtimell.github.io/diamond-test/\" target=\"_blank\" rel=\"noopener\" aria-label=\"去测试服官网\">→</a>": "正式服關了還想玩？去測試服看看 <a class=\"test-notice-arrow\" href=\"https://diamondtimell.github.io/diamond-test/\" target=\"_blank\" rel=\"noopener\" aria-label=\"去測試服官網\">→</a>"});
   var current = "zh-CN";
   var origHTML = new WeakMap(), origText = new WeakMap(), origAttr = new WeakMap(), lastSet = new WeakMap();
   var translating = false;
